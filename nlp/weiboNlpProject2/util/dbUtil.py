@@ -1,0 +1,33 @@
+"""
+    数据库连接工具
+    作者 : 小锋老师
+    官网 : www.python222.com
+"""
+
+from pymysql import Connection
+
+
+def getCon():
+    """
+    获取数据连接
+    :return: 数据库连接
+    """
+    con = Connection(
+        host="localhost",  # 主机名
+        port=3306,  # 端口
+        user="root",  # 账户
+        password="xjtuse",  # 密码
+        database="db_weibo3",  # 数据库
+        autocommit=True  # 设置自动提交
+    )
+    return con
+
+
+def closeCon(con: Connection):
+    """
+    关闭数据库连接
+    :param con: 数据库连接
+    :return:
+    """
+    if con:
+        con.close()
